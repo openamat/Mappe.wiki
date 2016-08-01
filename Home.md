@@ -1,3 +1,3 @@
 Welcome to the Mappe wiki!
 
-* [Appunti sparsi (da sistemare)](Appuntu)
+* [Appunti sparsi (da sistemare)](Appunti)
