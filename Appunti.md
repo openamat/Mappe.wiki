@@ -52,3 +52,14 @@ on t.shape_id == l.shape_id
 join 
 routes AS r on r.route_id == t.route_id;
 ```
+
+# Varie
+
+## Distanza tra due fermate
+
+Nell'esempio le fermate con `stop_id` 345 e 347.
+
+```SQL
+select GeodesicLength((select MakeLine(GEOMETRY) AS GEOMETRY 
+from (SELECT * FROM (SELECT "GEOMETRY" FROM "stops" where stop_id IN (345,347))))) as distanza
+```
