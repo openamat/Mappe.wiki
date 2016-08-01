@@ -22,7 +22,7 @@ Ecco il virtual file:
 
 Se trascinato in QGIS verrà visto come file spaziale.
 
-## Rotte
+## Rotte (incompleta)
 
 Il file di partenza è `shapes.txt` che è di base già un file spaziale.
 
@@ -31,3 +31,24 @@ Con `ogr2ogr` si converte in un GeoJSON (o in mille altri formati spaziali) con 
 **Nota bene**: è necessario creare una copia di `shapes.txt` e cambiargli formato in csv (`shapes.csv`).
 
     ogr2ogr -f geojson shapes.geojson shapes.csv -dialect SQLite -sql "SELECT shape_id, MakeLine(MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float))) FROM shapes GROUP BY shape_id"
+
+## Rotte a partire da un db spatialite
+
+A partire da un db spatialite in cui sono stati importati tutti i `txt` del GTFS, lanciare questa query:
+
+```SQL
+select r.route_id, r.agency_id, r.route_short_name, r.route_long_name, r.route_type, r.route_url, trip_headsign, l.*
+from 
+(select shape_id, MakeLine(pt) AS geometry
+	from 
+	(select shape_id, CAST(shape_pt_sequence AS Integer) AS seq,
+		MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
+		from shapes
+		order by shape_id, seq) AS tpt
+	group by shape_id) AS l
+join 
+(select distinct route_id, trip_headsign, shape_id from trips) AS t 
+on t.shape_id == l.shape_id
+join 
+routes AS r on r.route_id == t.route_id;
+```
