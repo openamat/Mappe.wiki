@@ -12,7 +12,7 @@ Ecco il virtual file:
 ```XML
 <OGRVRTDataSource>
     <OGRVRTLayer name="stops">
-        <SrcDataSource>stops.csv</SrcDataSource>
+        <SrcDataSource relativeToVRT="1">stops.csv</SrcDataSource>
         <GeometryType>wkbPoint</GeometryType>
         <LayerSRS>WGS84</LayerSRS>
         <GeometryField encoding="PointFromColumns" x="stop_lon" y="stop_lat"/>
