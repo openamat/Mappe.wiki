@@ -1,4 +1,6 @@
-## Spazializzare le fermate (utilizzando DB spatialite)
+# Spazializzare fermate e rotte (utilizzando DB spatialite)
+
+## fermate
 
 <img src = "https://pigrecoinfinito.files.wordpress.com/2016/06/immagine-83.jpg" width =300>
 
@@ -29,3 +31,24 @@ order by PK_UID
 NB: durante l'importazione nel DB spatialite viene creata una chiave primaria `PK_UID` molto utile!!!
 
 entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver realizzato il collegamento ad DB spatialite)
+
+#rotte
+
+```sql
+-- rotte solo tram
+select r.route_id, r.agency_id, r.route_short_name, r.route_long_name, r.route_type, r.route_url, trip_headsign, l.*
+from 
+(select shape_id, MakeLine(pt) AS geometry
+    from 
+    (select shape_id, CAST(shape_pt_sequence AS Integer) AS seq,
+        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
+        from shapes
+		where shape_id like 'TRAM%' -- condizione per ottenere solo tram
+        order by shape_id, seq) AS tpt
+    group by shape_id) AS l
+join 
+(select distinct route_id, trip_headsign, shape_id from trips) AS t 
+on t.shape_id == l.shape_id
+join 
+routes AS r on r.route_id == t.route_id;
+```
