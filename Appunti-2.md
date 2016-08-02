@@ -1,5 +1,7 @@
 ## Spazializzare le fermate (utilizzando DB spatialite)
 
+<img src = "https://pigrecoinfinito.files.wordpress.com/2016/06/immagine-83.jpg" width =300>
+
 ho notato nel field `stop_id`: 9000<=`stop_id`<=10000 sono solo fermate TRAM
 il complementare saranno solo fermate bus
 
