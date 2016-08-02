@@ -34,7 +34,7 @@ entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver 
 
 ## rotte
 
-è lo stesso script sql di @aborruso con aggiunto la condizione
+è lo stesso script sql di @aborruso con in più la condizione
 
 ```sql
 -- rotte solo tram
