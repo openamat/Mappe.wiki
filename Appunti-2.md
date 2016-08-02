@@ -34,7 +34,7 @@ entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver 
 
 ## rotte
 
-è lo stesso script sql di @aborruso con in più la condizione
+è lo stesso script sql di @aborruso [qui](https://github.com/openamat/Mappe/wiki/Appunti#rotte-a-partire-da-un-db-spatialite) con in più la condizione
 
 ```sql
 -- rotte solo tram
