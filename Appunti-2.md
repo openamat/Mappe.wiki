@@ -1,4 +1,4 @@
-# Spazializzare le fermate (utilizzando DB spatialite)
+## Spazializzare le fermate (utilizzando DB spatialite)
 
 ## fermate:
 
@@ -29,3 +29,5 @@ select *,
 `not` operatore booleano che nega la condizione `where` quindi prende i dati complementari.
  
 NB: durante l'importazione nel DB spatialite viene creata una chiave primaria `PK_UID` molto utile!!!
+
+entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver realizzato il collegamento ad DB spatialite)
