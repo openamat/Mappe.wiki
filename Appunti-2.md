@@ -32,7 +32,9 @@ NB: durante l'importazione nel DB spatialite viene creata una chiave primaria `P
 
 entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver realizzato il collegamento ad DB spatialite)
 
-#rotte
+## rotte
+
+è lo stesso script sql di @aborruso con aggiunto la condizione
 
 ```sql
 -- rotte solo tram
@@ -44,6 +46,25 @@ from
         MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
         from shapes
 		where shape_id like 'TRAM%' -- condizione per ottenere solo tram
+        order by shape_id, seq) AS tpt
+    group by shape_id) AS l
+join 
+(select distinct route_id, trip_headsign, shape_id from trips) AS t 
+on t.shape_id == l.shape_id
+join 
+routes AS r on r.route_id == t.route_id;
+```
+
+```sql
+-- rotte solo BUS
+select r.route_id, r.agency_id, r.route_short_name, r.route_long_name, r.route_type, r.route_url, trip_headsign, l.*
+from 
+(select shape_id, MakeLine(pt) AS geometry
+    from 
+    (select shape_id, CAST(shape_pt_sequence AS Integer) AS seq,
+        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
+        from shapes
+		where not shape_id like 'TRAM%'-- condizione per ottenere solo bus
         order by shape_id, seq) AS tpt
     group by shape_id) AS l
 join 
