@@ -17,7 +17,7 @@ select *,
 NB: durante l'importazione dei dati GTFS nel DB spatialite (spatialite_gui - load file csv/txt) viene creata una chiave primaria `PK_UID` molto utile!!!
 
 
-## script sql - fermate bus
+## script sql - fermate BUS
 
 ```sql
 select *,
