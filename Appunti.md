@@ -53,6 +53,8 @@ join
 routes AS r on r.route_id == t.route_id;
 ```
 
+![](https://cloud.githubusercontent.com/assets/7631137/17310010/1833c166-5842-11e6-8f52-a01f0b4237b2.jpg)
+
 # Varie
 
 ## Distanza tra due fermate
