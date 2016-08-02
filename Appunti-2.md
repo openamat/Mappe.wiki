@@ -1,7 +1,5 @@
 ## Spazializzare le fermate (utilizzando DB spatialite)
 
-## fermate:
-
 ho notato nel field `stop_id`: 9000<=`stop_id`<=10000 sono solo fermate TRAM
 il complementare saranno solo fermate bus
 
