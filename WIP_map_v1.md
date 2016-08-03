@@ -85,3 +85,18 @@ routes AS r on r.route_id == t.route_id;
 - vettore `UPL_2011` prelevato da [qui](https://github.com/openamat/Mappe/tree/master/dati/comunePalermo/UPL), EPSG 4326;
 
 - tabella `pop_UPL_2011_PA` prelevata da [qui](https://github.com/openamat/Mappe/tree/master/dati/comunePalermo/UPL);
+
+## layer `v_quartieri_pop` :+1: trasferisce il dato popolazione UPL nei quartieri
+
+```sql
+select id,nome,  CAST (sum(kk.tot ) AS Integer) as tot_pop, q.geom
+from
+   (select k.UPL,centroid (k.geom) as geom, k.totale as tot
+    from
+      (select CAST(u.UPL AS Integer) AS UPL,u.nome,CAST(p.Totale as Integer) as totale,u.geom
+       from UPL_2011 as u,pop_UPL_2011_PA as p
+    where u.UPL == p.UPL) as k) as kk, quartieri AS q
+where Contains (q.geom, kk.geom)
+group by id,nome
+```
+
