@@ -82,6 +82,6 @@ routes AS r on r.route_id == t.route_id;
 
 - vettore `quartieri` è stato scaricato dal [sito](https://www.comune.palermo.it/opendata_dld.php?id=268) istituzionale di Palermo e successivamente importato nel DB; EPSG: 4326;
 
-- vettore UPL_2011 prelevato da qui, EPSG 4326;
+- vettore `UPL_2011` prelevato da [qui](https://github.com/openamat/Mappe/tree/master/dati/comunePalermo/UPL), EPSG 4326;
 
-- tabella pop_UPL_2011_PA prelevata da qui;
+- tabella `pop_UPL_2011_PA` prelevata da [qui](https://github.com/openamat/Mappe/tree/master/dati/comunePalermo/UPL);
