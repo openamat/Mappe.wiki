@@ -10,18 +10,20 @@ il complementare saranno solo fermate bus
 ## script sql - fermate TRAM
 
 ```sql
-select *,MakePoint(CAST(stop_lon AS float),CAST(stop_lat AS float)) AS geom
+select *,MakePoint(CAST(stop_lon AS float),CAST(stop_lat AS float),4326) AS geom
 from stops
 where stop_id >=9000 and stop_id <=10000 
 order by PK_UID
 ```
 NB: durante l'importazione dei dati GTFS nel DB spatialite (spatialite_gui - load file csv/txt) viene creata una chiave primaria `PK_UID` molto utile!!!
 
+NB: SRID 4326 (è stato aggiunto)
+
 
 ## script sql - fermate BUS
 
 ```sql
-select *,MakePoint(CAST(stop_lon AS float),CAST(stop_lat AS float)) AS geom
+select *,MakePoint(CAST(stop_lon AS float),CAST(stop_lat AS float),4326) AS geom
 from stops
 where not stop_id >=9000 and stop_id <=10000 
 order by PK_UID
@@ -29,6 +31,8 @@ order by PK_UID
 `not` operatore booleano che nega la condizione `where` quindi prende i dati complementari.
  
 NB: durante l'importazione nel DB spatialite viene creata una chiave primaria `PK_UID` molto utile!!!
+
+NB: SRID 4326 (è stato aggiunto)
 
 entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver realizzato il collegamento ad DB spatialite)
 
@@ -43,7 +47,7 @@ from
 (select shape_id, MakeLine(pt) AS geometry
     from 
     (select shape_id, CAST(shape_pt_sequence AS Integer) AS seq,
-        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
+        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float),4326) AS pt
         from shapes
 		where shape_id like 'TRAM%' -- condizione per ottenere solo tram
         order by shape_id, seq) AS tpt
@@ -62,7 +66,7 @@ from
 (select shape_id, MakeLine(pt) AS geometry
     from 
     (select shape_id, CAST(shape_pt_sequence AS Integer) AS seq,
-        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float)) AS pt
+        MakePoint(CAST(shape_pt_lon AS float),CAST(shape_pt_lat AS float),4326) AS pt
         from shapes
 		where not shape_id like 'TRAM%'-- condizione per ottenere solo bus
         order by shape_id, seq) AS tpt
