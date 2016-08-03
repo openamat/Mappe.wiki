@@ -17,7 +17,7 @@ order by PK_UID
 ```
 NB: durante l'importazione dei dati GTFS nel DB spatialite (spatialite_gui - load file csv/txt) viene creata una chiave primaria `PK_UID` molto utile!!!
 
-NB: SRID 4326 (è stato aggiunto)
+NB: SRID 4326 è il Sistema di riferimento dei dati GTFS: se non esplicitato QGIS lo richiederà durante il caricamento della query.
 
 
 ## script sql - fermate BUS
