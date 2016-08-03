@@ -1,6 +1,6 @@
 # Spazializzare fermate e rotte (utilizzando DB spatialite)
 
-## fermate
+## fermate (DB openamatv_10.sqlite)
 
 <img src = "https://pigrecoinfinito.files.wordpress.com/2016/06/immagine-83.jpg" width =300>
 
@@ -36,7 +36,7 @@ NB: SRID 4326 (è stato aggiunto)
 
 entrambe le query possono essere utilizzare nel DBmanager di QGIS (occorre aver realizzato il collegamento ad DB spatialite)
 
-## rotte
+## rotte (DB openamatv_10.sqlite)
 
 è lo stesso script sql di @aborruso [qui](https://github.com/openamat/Mappe/wiki/Appunti#rotte-a-partire-da-un-db-spatialite) con in più la condizione
 
