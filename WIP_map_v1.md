@@ -77,3 +77,11 @@ on t.shape_id == l.shape_id
 join 
 routes AS r on r.route_id == t.route_id;
 ```
+
+# Quartieri e UPL (DB quart_UPL_palermo.sqlite)
+
+- vettore `quartieri` è stato scaricato dal [sito](https://www.comune.palermo.it/opendata_dld.php?id=268) istituzionale di Palermo e successivamente importato nel DB; EPSG: 4326;
+
+- vettore UPL_2011 prelevato da qui, EPSG 4326;
+
+- tabella pop_UPL_2011_PA prelevata da qui;
