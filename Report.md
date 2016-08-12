@@ -45,7 +45,7 @@ GROUP BY t.route_type_desc;
 
 **Discussione**: 
 
-**SQL**:
+**SQL** per rotta:
 
 ```SQL
 SELECT route_id, MAX(number) as num_stops
@@ -57,3 +57,20 @@ GROUP BY t.trip_id, r.route_id)
 AS route_stops  
 GROUP BY route_id;
 ```
+
+**SQL** per tipo:
+
+```SQL
+SELECT tt.route_type_name,tt.route_type_desc, COUNT(*) AS num_stops
+FROM
+(SELECT st.stop_id, r.route_type, COUNT(*) as number 
+FROM stop_times st 
+LEFT JOIN trips t 
+ON st.trip_id = t.trip_id 
+LEFT JOIN routes r on r.route_id = t.route_id 
+GROUP BY st.stop_id, r.route_type) AS route_stops  
+JOIN route_type tt
+ON route_type = (tt.ROWID - 1)	
+GROUP BY tt.route_type_desc
+```
+
