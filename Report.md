@@ -7,8 +7,9 @@ A seguire una serie di query per creare un report automatico.
 **Tabelle utilizzate**: routes, route_type  
 
 **Discussione**: Questa query mette in correlazione per tipo, la tabella delle rotte e quella del tipo di rotte. L'output restituisce il conteggio per tipo.
-  
-SQL:	
+
+**SQL**:	
+
 
 ```SQL
 SELECT "t"."route_type_name", "t"."route_type_desc", count(*) AS numeroLinee
