@@ -2,7 +2,7 @@ A seguire una serie di query per creare un report automatico.
 
 ## Numero di rotte per tipo
 
-**Required Data**: GTFS
+**Dati richiesti**: GTFS
 
 **Tabelle utilizzate**: routes, route_type  
 
