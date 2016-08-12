@@ -3,8 +3,10 @@ A seguire una serie di query per creare un report automatico.
 ## Numero di rotte per tipo
 
 **Required Data**: GTFS
+
 **Tabelle utilizzate**: routes, route_type  
-Discussione: Questa query mette in correlazione per tipo, la tabella delle rotte e quella del tipo di rotte. L'output restituisce il conteggio per tipo.
+
+**Discussione**: Questa query mette in correlazione per tipo, la tabella delle rotte e quella del tipo di rotte. L'output restituisce il conteggio per tipo.
   
 SQL:	
 
